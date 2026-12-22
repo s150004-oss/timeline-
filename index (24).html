@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taxonomy Timeline – Who Classified Life?</title>
+<style>
+:root{--bg:#f5f3ee;--panel:#fff;--text:#1b2236;--muted:#5b647a;--line:#d9d4c7;--navy:#12274a;--gold:#b08d3c}
+:root[data-theme=dark]{--bg:#0c1222;--panel:#151e36;--text:#e8ebf4;--muted:#9aa5bf;--line:#2a3558;--navy:#08122a;--gold:#d4b25c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c1222;--panel:#151e36;--text:#e8ebf4;--muted:#9aa5bf;--line:#2a3558;--navy:#08122a;--gold:#d4b25c}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 "Segoe UI",system-ui,Arial,sans-serif;overflow-x:hidden}
+.serif{font-family:Georgia,"Times New Roman",serif}
+.bar{position:fixed;top:0;left:0;height:4px;background:linear-gradient(90deg,#2563eb,#0d9488,#d97706,#be123c,#7c3aed);width:0;z-index:50}
+header{background:linear-gradient(120deg,var(--navy),#1d3f7a,var(--navy));background-size:300% 300%;animation:flow 18s ease infinite;color:#fff;border-bottom:4px solid var(--gold);position:relative;overflow:hidden}
+@keyframes flow{50%{background-position:100% 50%}}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.hero{padding:44px 0 34px;position:relative}
+.hero h1{margin:0;font-size:clamp(1.8rem,5vw,3rem);line-height:1.15}
+.hero h1 em{font-style:normal;color:#f1d98a}
+.hero p{margin:10px 0 0;color:#cfd8ee;max-width:640px}
+.tools{position:absolute;right:0;top:14px;display:flex;gap:8px}
+.tools button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.4);color:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font:inherit;font-size:.82rem;font-weight:600}
+.float{position:absolute;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);animation:fl 9s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) scale(1.06)}}
+/* scale */
+.scale{position:sticky;top:0;z-index:40;background:var(--panel);border-bottom:1px solid var(--line);padding:10px 0 14px}
+.rail{position:relative;height:46px;margin:0 16px}
+.rail:before{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:var(--line);border-radius:4px}
+.fill{position:absolute;left:0;top:20px;height:4px;background:var(--gold);border-radius:4px;width:0;transition:width .3s}
+.dot{position:absolute;top:11px;width:22px;height:22px;margin-left:-11px;border-radius:50%;border:3px solid var(--c);background:var(--panel);cursor:pointer;transition:transform .2s}
+.dot:hover,.dot.on{transform:scale(1.35);background:var(--c)}
+.dot span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:.7rem;font-weight:700;white-space:nowrap;color:var(--muted)}
+.dot.und{border-style:dashed}
+/* timeline */
+main{padding:36px 0 10px}
+.tl{position:relative;padding:10px 0}
+.tl:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:4px;margin-left:-2px;background:linear-gradient(var(--line),var(--gold),var(--line));border-radius:4px}
+.ev{position:relative;width:50%;padding:0 38px 46px 0;opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.ev.in{opacity:1;transform:none}
+.ev:nth-child(even){margin-left:50%;padding:0 0 46px 38px}
+.node{position:absolute;right:-26px;top:18px;width:52px;height:52px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.5rem;box-shadow:0 0 0 6px var(--bg),0 4px 14px rgba(0,0,0,.25);z-index:2}
+.ev:nth-child(even) .node{right:auto;left:-26px}
+.card{background:var(--panel);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:18px 20px;box-shadow:0 3px 12px rgba(18,39,74,.08)}
+.yr{font-size:2.1rem;font-weight:700;color:var(--c);line-height:1}
+.yr small{font-size:.8rem;font-weight:600;color:var(--muted);letter-spacing:.04em;margin-left:6px}
+.card h2{margin:6px 0 2px;font-size:1.3rem}
+.who{color:var(--muted);font-size:.92rem;margin:0 0 10px}
+.card svg{width:100%;height:auto;display:block;margin:8px 0 10px;border-radius:10px;background:color-mix(in srgb,var(--c) 7%,transparent)}
+svg text{fill:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif}
+.did{margin:0;padding:0;list-style:none}
+.did li{padding:5px 0 5px 26px;position:relative}
+.did li:before{content:"✔";position:absolute;left:0;color:var(--c);font-weight:700}
+.tag{display:inline-block;font-size:.72rem;font-weight:700;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);border-radius:999px;padding:2px 10px;margin:6px 6px 0 0}
+.warn{background:color-mix(in srgb,#d97706 12%,transparent);border-left:4px solid #d97706;border-radius:8px;padding:8px 12px;margin-top:10px;font-size:.88rem}
+.sep{text-align:center;margin:-10px 0 24px;position:relative;z-index:2}
+.sep span{background:var(--gold);color:#fff;border-radius:999px;padding:5px 16px;font-size:.8rem;font-weight:700;letter-spacing:.05em}
+h2.sec{font-size:1.3rem;margin:30px 0 14px;border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:6px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th{background:var(--navy);color:#fff;text-align:left;padding:10px 12px}
+td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:color-mix(in srgb,var(--gold) 6%,transparent)}
+footer{margin-top:40px;background:var(--navy);color:#cfd8ee;text-align:center;padding:20px;font-size:.84rem;border-top:4px solid var(--gold)}
+@media(max-width:760px){
+ .tl:before{left:26px}
+ .ev,.ev:nth-child(even){width:100%;margin-left:0;padding:0 0 34px 64px}
+ .node,.ev:nth-child(even) .node{left:0;right:auto;width:46px;height:46px;font-size:1.3rem}
+ .tools{position:static;margin-bottom:12px}
+ .dot span{font-size:.62rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ev{opacity:1;transform:none}}
+@media print{
+ @page{size:A4;margin:12mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff!important}.bar,.scale,.tools,.float{display:none!important}
+ header{animation:none}.tl:before{display:none}
+ .ev,.ev:nth-child(even){width:100%;margin:0;padding:0 0 14px 0;opacity:1!important;transform:none!important;break-inside:avoid}
+ .node{display:none}.card{box-shadow:none}
+}
+</style></head><body>
+<div class="bar" id="bar"></div>
+<header>
+ <i class="float" style="width:90px;height:90px;left:6%;top:30px"></i><i class="float" style="width:46px;height:46px;left:44%;bottom:18px;animation-delay:-3s"></i><i class="float" style="width:130px;height:130px;right:8%;bottom:-40px;animation-delay:-5s"></i>
+ <div class="wrap hero">
+  <div class="tools"><button id="theme" type="button">🌓 Dark / Light</button><button id="printbtn" type="button">🖨️ Print / PDF</button></div>
+  <h1 class="serif">How scientists learned to <em>name &amp; group life</em></h1>
+  <p>A timeline of classification (taxonomy): who proposed what, and when – from Linnaeus' two-word names to the three domains of life. Source: textbook section 3.2 “Cataloging Microorganisms”.</p>
+ </div>
+</header>
+<div class="scale"><div class="wrap"><div class="rail" id="rail"><div class="fill" id="fill"></div></div></div></div>
+<main class="wrap">
+ <div class="tl" id="tl"></div>
+ <h2 class="sec serif">Summary table</h2>
+ <div class="tw"><table>
+  <tr><th>Year</th><th>Scientist</th><th>What he did</th></tr>
+  <tr><td>1735–1759</td><td>Carolus Linnaeus</td><td>Systema Naturae: binomial names + hierarchy; microbes placed under Vermes</td></tr>
+  <tr><td>1837</td><td>Theodor Schwann</td><td>Observed yeast; named it <i>Saccharomyces</i></td></tr>
+  <tr><td>1866</td><td>Ernst H. Haeckel</td><td>Coined “protist”; third kingdom for microbes</td></tr>
+  <tr><td>1885</td><td>Theodor Escherich</td><td>Isolated <i>Escherichia coli</i> from infant feces</td></tr>
+  <tr><td>1923</td><td>David H. Bergey</td><td>One of the first classification systems for prokaryotes (Bergey's Manual)</td></tr>
+  <tr><td>date not readable</td><td>Robert H. Whittaker</td><td>Five-kingdom system</td></tr>
+  <tr><td>date not readable</td><td>Carl Woese</td><td>Three-domain system (Archaea, Bacteria, Eukarya) from rRNA sequences</td></tr>
+ </table></div>
+</main>
+<footer>Taxonomy timeline · built only from the chapter text · dates not given in the text are marked as such</footer>
+<script>
+var S={
+lin:'<svg viewBox="0 0 520 190" role="img" aria-label="Linnaeus binomial name and ranks"><rect x="14" y="20" width="150" height="150" rx="10" fill="#2563eb" fill-opacity=".15" stroke="#2563eb" stroke-width="3"/><text x="89" y="54" text-anchor="middle" font-size="13" font-weight="700">Systema Naturae</text><text x="89" y="76" text-anchor="middle" font-size="12">1735 – 1759</text><line x1="34" y1="90" x2="144" y2="90" stroke="#2563eb" stroke-width="2"/><text x="89" y="112" text-anchor="middle" font-size="11.5">7,700 plants</text><text x="89" y="132" text-anchor="middle" font-size="11.5">4,400 animals</text><text x="89" y="156" text-anchor="middle" font-size="11" font-style="italic">microbes → Vermes</text><rect x="190" y="20" width="160" height="62" rx="10" fill="#2563eb" fill-opacity=".15" stroke="#2563eb" stroke-width="2.5"/><text x="270" y="46" text-anchor="middle" font-size="14" font-weight="700" font-style="italic">Escherichia coli</text><text x="230" y="70" text-anchor="middle" font-size="11" fill="#2563eb" style="fill:#2563eb">genus</text><text x="312" y="70" text-anchor="middle" font-size="11" style="fill:#2563eb">epithet</text><text x="270" y="102" text-anchor="middle" font-size="11.5">two-word (binomial) name</text><text x="270" y="120" text-anchor="middle" font-size="10.5">Genus Capitalized · epithet lower-case</text><text x="270" y="136" text-anchor="middle" font-size="10.5">italic or underlined</text><text x="270" y="162" text-anchor="middle" font-size="12" font-weight="700">Homo sapiens</text><g font-size="11.5"><rect x="384" y="14" width="122" height="24" rx="6" fill="#2563eb" fill-opacity=".30"/><text x="445" y="31" text-anchor="middle" font-weight="700">Kingdom / Domain</text><rect x="392" y="42" width="106" height="24" rx="6" fill="#2563eb" fill-opacity=".26"/><text x="445" y="59" text-anchor="middle">Phylum / Division</text><rect x="400" y="70" width="90" height="24" rx="6" fill="#2563eb" fill-opacity=".22"/><text x="445" y="87" text-anchor="middle">Class</text><rect x="408" y="98" width="74" height="24" rx="6" fill="#2563eb" fill-opacity=".18"/><text x="445" y="115" text-anchor="middle">Order</text><rect x="414" y="126" width="62" height="24" rx="6" fill="#2563eb" fill-opacity=".14"/><text x="445" y="143" text-anchor="middle">Family</text><rect x="420" y="154" width="50" height="16" rx="6" fill="#2563eb" fill-opacity=".10"/><text x="445" y="167" text-anchor="middle" font-size="10">Genus → Species</text></g></svg>',
+sch:'<svg viewBox="0 0 520 170" role="img" aria-label="Yeast ferments grape juice to alcohol"><g><circle cx="60" cy="86" r="36" fill="#7c3aed" fill-opacity=".25" stroke="#7c3aed" stroke-width="3"/><circle cx="92" cy="60" r="18" fill="#7c3aed" fill-opacity=".25" stroke="#7c3aed" stroke-width="3"/><circle cx="34" cy="136" r="14" fill="#7c3aed" fill-opacity=".25" stroke="#7c3aed" stroke-width="3"/></g><text x="64" y="128" text-anchor="start" font-size="11.5" font-weight="700" dx="60">yeast cells (1837)</text><path d="M140 86 H210" stroke="#7c3aed" stroke-width="3" fill="none"/><path d="M204 78 l12 8 -12 8" stroke="#7c3aed" stroke-width="3" fill="none"/><rect x="228" y="30" width="110" height="100" rx="12" fill="#7c3aed" fill-opacity=".25" stroke="#7c3aed" stroke-width="3"/><text x="283" y="62" text-anchor="middle" font-size="12.5" font-weight="700">grape juice</text><text x="283" y="82" text-anchor="middle" font-size="11.5">(sugar)</text><text x="283" y="112" text-anchor="middle" font-size="22">🍇</text><path d="M344 86 H400" stroke="#7c3aed" stroke-width="3" fill="none"/><path d="M394 78 l12 8 -12 8" stroke="#7c3aed" stroke-width="3" fill="none"/><rect x="414" y="30" width="96" height="100" rx="12" fill="#7c3aed" fill-opacity=".25" stroke="#7c3aed" stroke-width="3"/><text x="462" y="70" text-anchor="middle" font-size="12.5" font-weight="700">alcohol</text><text x="462" y="104" text-anchor="middle" font-size="22">🍷</text><text x="260" y="166" text-anchor="middle" font-size="10.5" font-style="italic">saccharo = “sugar” · myce = “fungus”  →  Saccharomyces (cerevisiae from cervisia = “beer”)</text></svg>',
+hae:'<svg viewBox="0 0 520 190" role="img" aria-label="Two kingdoms become three"><text x="120" y="20" text-anchor="middle" font-size="12.5" font-weight="700">BEFORE – Linnaeus</text><rect x="20" y="30" width="90" height="48" rx="10" fill="#0d9488" fill-opacity=".2" stroke="#0d9488" stroke-width="3"/><text x="65" y="60" text-anchor="middle" font-size="13" font-weight="700">Plants</text><rect x="130" y="30" width="90" height="48" rx="10" fill="#0d9488" fill-opacity=".2" stroke="#0d9488" stroke-width="3"/><text x="175" y="60" text-anchor="middle" font-size="13" font-weight="700">Animals</text><text x="120" y="102" text-anchor="middle" font-size="11">protozoa counted as animals</text><path d="M240 54 H290" stroke="#0d9488" stroke-width="3"/><path d="M284 46 l12 8 -12 8" stroke="#0d9488" stroke-width="3" fill="none"/><text x="395" y="20" text-anchor="middle" font-size="12.5" font-weight="700">1866 – Haeckel</text><rect x="310" y="30" width="62" height="48" rx="10" fill="#0d9488" fill-opacity=".2" stroke="#0d9488" stroke-width="3"/><text x="341" y="60" text-anchor="middle" font-size="11.5" font-weight="700">Plants</text><rect x="380" y="30" width="62" height="48" rx="10" fill="#0d9488" fill-opacity=".2" stroke="#0d9488" stroke-width="3"/><text x="411" y="60" text-anchor="middle" font-size="11.5" font-weight="700">Animals</text><rect x="450" y="30" width="62" height="48" rx="10" fill="#0d9488" fill-opacity=".5" stroke="#0d9488" stroke-width="3"/><text x="481" y="60" text-anchor="middle" font-size="11.5" font-weight="700">Protists</text><text x="400" y="102" text-anchor="middle" font-size="10">third kingdom = “protist”</text><g font-size="11.5"><rect x="150" y="122" width="220" height="58" rx="10" fill="#0d9488" fill-opacity=".12" stroke="#0d9488" stroke-width="2"/><text x="260" y="142" text-anchor="middle" font-weight="700">Protist kingdom held:</text><text x="260" y="160" text-anchor="middle">bacteria · protozoa · algae · fungi</text></g></svg>',
+esc:'<svg viewBox="0 0 520 150" role="img" aria-label="Escherichia coli rod cell"><rect x="30" y="46" width="130" height="50" rx="25" fill="#be123c" fill-opacity=".25" stroke="#be123c" stroke-width="3"/><rect x="62" y="62" width="64" height="18" rx="9" fill="#be123c" fill-opacity=".35"/><path d="M160 71 q30 -20 50 0 M160 78 q36 18 60 0" stroke="#be123c" stroke-width="2.5" fill="none"/><text x="96" y="124" text-anchor="middle" font-size="12" font-weight="700" font-style="italic">Escherichia coli</text><path d="M250 71 H310" stroke="#be123c" stroke-width="3"/><path d="M304 63 l12 8 -12 8" stroke="#be123c" stroke-width="3" fill="none"/><rect x="328" y="26" width="170" height="90" rx="12" fill="#be123c" fill-opacity=".14" stroke="#be123c" stroke-width="2.5"/><text x="413" y="52" text-anchor="middle" font-size="12" font-weight="700">isolated from</text><text x="413" y="72" text-anchor="middle" font-size="12" font-weight="700">infant feces (1885)</text><text x="413" y="98" text-anchor="middle" font-size="11.5">lives in the colon</text></svg>',
+ber:'<svg viewBox="0 0 520 170" role="img" aria-label="Bergey manual"><rect x="30" y="16" width="130" height="140" rx="8" fill="#d97706" fill-opacity=".22" stroke="#d97706" stroke-width="3"/><line x1="46" y1="16" x2="46" y2="156" stroke="#d97706" stroke-width="3"/><text x="105" y="52" text-anchor="middle" font-size="12" font-weight="700">Bergey&#39;s Manual</text><text x="105" y="70" text-anchor="middle" font-size="11">of Determinative</text><text x="105" y="86" text-anchor="middle" font-size="11">Bacteriology</text><text x="105" y="128" text-anchor="middle" font-size="12" font-weight="700">1923 → 9th ed.</text><path d="M180 86 H240" stroke="#d97706" stroke-width="3"/><path d="M234 78 l12 8 -12 8" stroke="#d97706" stroke-width="3" fill="none"/><rect x="260" y="26" width="240" height="120" rx="12" fill="#d97706" fill-opacity=".12" stroke="#d97706" stroke-width="2.5"/><text x="380" y="54" text-anchor="middle" font-size="12" font-weight="700">Use: identify an UNKNOWN</text><text x="380" y="74" text-anchor="middle" font-size="12" font-weight="700">bacterium isolated in</text><text x="380" y="94" text-anchor="middle" font-size="12" font-weight="700">pure culture</text><text x="380" y="124" text-anchor="middle" font-size="11">reference guide · expanded for decades</text></svg>',
+whi:'<svg viewBox="0 0 520 150" role="img" aria-label="Five kingdoms"><g font-size="11.5" font-weight="700" text-anchor="middle"><rect x="12" y="30" width="92" height="56" rx="10" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="3"/><text x="58" y="55">Bacteria</text><text x="58" y="72" font-size="10" font-weight="400">own kingdom</text><rect x="110" y="30" width="92" height="56" rx="10" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="3"/><text x="156" y="55">Protista</text><text x="156" y="72" font-size="10" font-weight="400">protozoa + algae</text><rect x="208" y="30" width="92" height="56" rx="10" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="3"/><text x="254" y="55">Fungi</text><text x="254" y="72" font-size="10" font-weight="400">non-green</text><rect x="306" y="30" width="92" height="56" rx="10" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="3"/><text x="352" y="55">Plantae</text><rect x="404" y="30" width="92" height="56" rx="10" fill="#7c3aed" fill-opacity=".2" stroke="#7c3aed" stroke-width="3"/><text x="450" y="55">Animalia</text></g><text x="260" y="116" text-anchor="middle" font-size="11.5">Fungi = non-green, non-photosynthetic eukaryotes with chemically different cell walls</text><text x="260" y="134" text-anchor="middle" font-size="11.5">Bacteria differ so much that they get their own kingdom</text></svg>',
+woe:'<svg viewBox="0 0 520 190" role="img" aria-label="Three domains"><circle cx="260" cy="20" r="14" fill="#2563eb" fill-opacity=".3" stroke="#2563eb" stroke-width="3"/><text x="260" y="24" text-anchor="middle" font-size="10" font-weight="700">rRNA</text><path d="M260 34 V60 M260 60 L90 90 M260 60 V90 M260 60 L430 90" stroke="#2563eb" stroke-width="3" fill="none"/><g text-anchor="middle" font-weight="700"><rect x="20" y="90" width="140" height="56" rx="12" fill="#2563eb" fill-opacity=".2" stroke="#2563eb" stroke-width="3"/><text x="90" y="114" font-size="13">ARCHAEA</text><text x="90" y="132" font-size="10.5" font-weight="400">former archaebacteria</text><rect x="190" y="90" width="140" height="56" rx="12" fill="#2563eb" fill-opacity=".2" stroke="#2563eb" stroke-width="3"/><text x="260" y="114" font-size="13">BACTERIA</text><text x="260" y="132" font-size="10.5" font-weight="400">all other true bacteria</text><rect x="360" y="90" width="140" height="56" rx="12" fill="#2563eb" fill-opacity=".2" stroke="#2563eb" stroke-width="3"/><text x="430" y="114" font-size="13">EUKARYA</text><text x="430" y="132" font-size="10.5" font-weight="400">Protista · Plantae</text></g><text x="430" y="160" text-anchor="middle" font-size="10.5">Fungi · Animalia</text><text x="260" y="182" text-anchor="middle" font-size="11.5">Evidence: rRNA sequences · cell-wall composition · membrane lipids · antibiotic sensitivity</text></svg>'
+};
+var E=[
+{y:"1735–1759",t:"Linnaeus' Systema Naturae",w:"Carolus Linnaeus",c:"#2563eb",ic:"📘",s:"lin",
+ d:["Laid down the foundation of <b>modern taxonomy</b>: published in several editions between 1735 and 1759.","Set up a uniform system for naming organisms by shared characteristics – about <b>7,700 plant</b> and <b>4,400 animal</b> species.","Popularized <b>binomial nomenclature</b>: a two-word name (genus + specific epithet) from Latin or Greek stems, e.g. <i>Escherichia coli</i>, <i>Homo sapiens</i>.","Introduced a <b>hierarchy</b>: genera → family → order → class → phylum/division → kingdom/domain.","Knew little about microbes (“animalcules”) and grouped them under <b>Vermes</b> (vermis = “worm”)."],
+ tag:["Binomial names","Hierarchy","Vermes"]},
+{y:"1837",t:"Yeast gets a scientific name",w:"Theodor Schwann",c:"#7c3aed",ic:"🍇",s:"sch",
+ d:["Observed yeast cells and named them <b><i>Saccharomyces</i></b> (saccharo = “sugar”, myce = “fungus”).","Reason for the name: the yeast converted grape juice (sugar) into <b>alcohol</b>.","The species name <i>cerevisiae</i> comes from <i>cervisia</i> = “beer”."],
+ tag:["Yeast","Name from function"]},
+{y:"1866",t:"A third kingdom: the protists",w:"Ernst H. Haeckel (German naturalist)",c:"#0d9488",ic:"🌿",s:"hae",
+ d:["Broke the tidy plant/animal split of Linnaeus (protozoa had been classified as animals).","Coined the term <b>“protist”</b> for a microorganism.","Placed all <b>bacterial, protozoal, algal and fungal</b> species in this third kingdom."],
+ tag:["Protist","3 kingdoms"]},
+{y:"1885",t:"A bacterium gets named after its discoverer",w:"Theodor Escherich",c:"#be123c",ic:"🔬",s:"esc",
+ d:["Isolated bacterial cells from <b>infant feces</b>.","The bacterium was named <b><i>Escherichia coli</i></b> in his honour; it is commonly found in the colon (and in the gut of all humans)."],
+ tag:["E. coli","Isolation"]},
+{y:"1923",t:"Bergey classifies the prokaryotes",w:"David Hendricks Bergey",c:"#d97706",ic:"📗",s:"ber",
+ d:["Devised one of the <b>first systems of classification for prokaryotes</b>.","His book, <b>Bergey's Manual of Determinative Bacteriology</b>, was updated and greatly expanded over the following decades – now in its <b>9th edition</b>.","Today it is a reference guide for identifying unknown bacteria already isolated in pure culture."],
+ tag:["Bergey's Manual","Identification"]},
+{sep:"DATES NOT READABLE IN THE SOURCE TEXT"},
+{y:"Date unclear",u:1,t:"The five-kingdom system",w:"Robert H. Whittaker (Cornell University)",c:"#7c3aed",ic:"🌳",s:"whi",
+ d:["Proposed a <b>five-kingdom</b> system of organisms.","Bacteria were so different that they had to be in <b>their own kingdom</b>.","Protista were limited to the <b>protozoa and unicellular algae</b>.","Fungi = non-green, non-photosynthetic eukaryotes whose cell walls are chemically different from bacterial, algal and plant walls."],
+ tag:["5 kingdoms"],warn:"The year is garbled in the text (OCR damage), so no date is given here."},
+{y:"Date unclear",u:1,t:"The three-domain system",w:"Carl Woese and co-workers (University of Illinois)",c:"#2563eb",ic:"🧬",s:"woe",
+ d:["Created a new most inclusive taxon, the <b>domain</b>, mainly by comparing <b>nucleotide sequences of ribosomal RNA</b>.","Found the sequences of the “archaebacteria” differed from other bacteria and from eukaryotes – plus differences in <b>cell-wall composition, membrane lipids and antibiotic sensitivity</b>.","Result: three lines – <b>Archaea</b>, <b>Bacteria</b>, and <b>Eukarya</b> (Protista, Plantae, Fungi, Animalia)."],
+ tag:["3 domains","rRNA"],warn:"The text does not give the year of Woese's proposal."}
+];
+var tl=document.getElementById("tl"),rail=document.getElementById("rail"),n=0,dots=[];
+var real=E.filter(function(e){return e.y});
+E.forEach(function(e){
+ if(e.sep){var s=document.createElement("div");s.className="sep";s.innerHTML="<span>"+e.sep+"</span>";tl.appendChild(s);return}
+ n++;var d=document.createElement("div");d.className="ev";d.id="e"+n;d.style.setProperty("--c",e.c);
+ d.innerHTML='<div class="node">'+e.ic+'</div><div class="card"><div class="yr serif">'+e.y+'</div><h2 class="serif">'+e.t+'</h2><p class="who">👤 '+e.w+'</p>'+S[e.s]+'<ul class="did">'+e.d.map(function(x){return"<li>"+x+"</li>"}).join("")+'</ul><div>'+(e.tag||[]).map(function(x){return'<span class="tag">'+x+'</span>'}).join("")+'</div>'+(e.warn?'<div class="warn">⚠️ '+e.warn+'</div>':'')+'</div>';
+ tl.appendChild(d);e.el=d;
+});
+real=E.filter(function(e){return e.el});
+real.forEach(function(e,i){var p=real.length>1?i/(real.length-1)*100:0;var b=document.createElement("div");b.className="dot"+(e.u?" und":"");b.style.left=p+"%";b.style.setProperty("--c",e.c);b.title=e.t;b.innerHTML="<span>"+(e.u?"?":e.y.split("–")[0])+"</span>";b.onclick=function(){e.el.scrollIntoView({behavior:"smooth",block:"center"})};rail.appendChild(b);dots.push(b)});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting)x.target.classList.add("in")})},{threshold:.12});
+real.forEach(function(e){io.observe(e.el)});setTimeout(function(){real.forEach(function(e){e.el.classList.add("in")})},2500);
+function upd(){var h=document.documentElement,sc=h.scrollTop/(h.scrollHeight-h.clientHeight||1);document.getElementById("bar").style.width=sc*100+"%";
+ var mid=innerHeight*.5,best=0,bd=1e9;real.forEach(function(e,i){var r=e.el.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid);if(d<bd){bd=d;best=i}});
+ dots.forEach(function(x,i){x.classList.toggle("on",i===best)});document.getElementById("fill").style.width=(real.length>1?best/(real.length-1)*100:0)+"%"}
+addEventListener("scroll",upd,{passive:true});upd();
+try{var t=localStorage.getItem("tl-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}
+document.getElementById("theme").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"),m=d==="dark"?"light":"dark";r.setAttribute("data-theme",m);try{localStorage.setItem("tl-theme",m)}catch(e){}};
+document.getElementById("printbtn").onclick=function(){window.print()};
+var sv=null;addEventListener("beforeprint",function(){var r=document.documentElement;sv=r.getAttribute("data-theme");r.removeAttribute("data-theme");real.forEach(function(e){e.el.classList.add("in")})});
+addEventListener("afterprint",function(){if(sv)document.documentElement.setAttribute("data-theme",sv)});
+</script></body></html>
